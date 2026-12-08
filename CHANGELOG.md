@@ -23,6 +23,10 @@ First release of the maintained fork, based on `arcanedev/log-viewer` `11.0.1`.
 - Test suite migrated to PHPUnit `11.5`/`12` attributes and Testbench `10`/`11`.
 - CI matrix now covers PHP `8.3`/`8.4` with Laravel `12.x`/`13.x`.
 
+### Fixed
+
+- The Artisan commands header printed an invalid UTF-8 byte instead of `©` after "Created by ARCANEDEV".
+
 ### Removed
 
 - Dependency on `arcanedev/support`.

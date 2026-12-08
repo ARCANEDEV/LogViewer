@@ -25,4 +25,12 @@ class CheckCommandTest extends TestCase
         $this->artisan('log-viewer:check')
              ->assertExitCode(0);
     }
+
+    #[Test]
+    public function it_displays_a_valid_utf8_copyright_notice(): void
+    {
+        $this->artisan('log-viewer:check')
+             ->expectsOutputToContain('Created by ARCANEDEV©')
+             ->assertExitCode(0);
+    }
 }
