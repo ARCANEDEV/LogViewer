@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Arcanedev\LogViewer\Tests\Commands;
 
 use Arcanedev\LogViewer\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     StatsCommandTest
@@ -18,7 +19,7 @@ class StatsCommandTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
+    #[Test]
     public function it_can_display_stats(): void
     {
         $this->artisan('log-viewer:stats')

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Arcanedev\LogViewer\Tests\Commands;
 
 use Arcanedev\LogViewer\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     PublishCommandTest
@@ -31,7 +33,7 @@ class PublishCommandTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
+    #[Test]
     public function it_can_publish_all(): void
     {
         $this->artisan('log-viewer:publish')
@@ -42,7 +44,7 @@ class PublishCommandTest extends TestCase
         // TODO: Add views assertions
     }
 
-    /** @test */
+    #[Test]
     public function it_can_publish_all_with_force(): void
     {
         $this->artisan('log-viewer:publish', ['--force'   => true])
@@ -53,7 +55,7 @@ class PublishCommandTest extends TestCase
         // TODO: Add views assertions
     }
 
-    /** @test */
+    #[Test]
     public function it_can_publish_only_config(): void
     {
         $this->artisan('log-viewer:publish', ['--tag' => 'config'])
@@ -65,12 +67,10 @@ class PublishCommandTest extends TestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider  providePublishableTranslationsTags
-     *
      * @param  string  $tag
      */
+    #[Test]
+    #[DataProvider('providePublishableTranslationsTags')]
     public function it_can_publish_only_translations(string $tag): void
     {
         $this->artisan('log-viewer:publish', ['--tag' => $tag])

@@ -1,29 +1,38 @@
 {
-    "name":        "arcanedev/log-viewer",
-    "description": "Provides a Log Viewer for Laravel",
+    "name":        "vincenzorc/log-viewer",
+    "description": "Provides a Log Viewer for Laravel (maintained fork of arcanedev/log-viewer)",
     "keywords":    ["arcanedev", "arcanesoft", "laravel", "log", "log viewer", "log-viewer", "logviewer"],
-    "homepage":    "https://github.com/ARCANEDEV/LogViewer",
+    "homepage":    "https://github.com/vincenzorc/LogViewer",
     "authors": [
         {
             "name":     "ARCANEDEV",
             "email":    "arcanedev.maroc@gmail.com",
             "homepage": "https://github.com/arcanedev-maroc",
-            "role":     "Developer"
+            "role":     "Original author"
+        },
+        {
+            "name":     "vincenzorc",
+            "homepage": "https://github.com/vincenzorc",
+            "role":     "Maintainer"
         }
     ],
     "type":    "library",
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-json": "*",
-        "arcanedev/support": "^11.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
         "psr/log": "^1.0|^2.0|^3.0"
     },
+    "replace": {
+        "arcanedev/log-viewer": "*"
+    },
     "require-dev": {
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^12.0|^13.0",
         "mockery/mockery": "^1.6",
-        "orchestra/testbench-core": "^9.0",
-        "phpunit/phpunit": "^10.5"
+        "orchestra/testbench-core": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
     },
     "autoload": {
         "psr-4": {
@@ -43,7 +52,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-develop": "11.x-dev"
+            "dev-master": "1.x-dev"
         },
         "laravel": {
             "providers": [

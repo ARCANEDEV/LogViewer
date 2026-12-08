@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Arcanedev\LogViewer\Commands;
 
 use Arcanedev\LogViewer\Contracts\LogViewer as LogViewerContract;
-use Arcanedev\Support\Console\Command as BaseCommand;
+use Illuminate\Console\Command as BaseCommand;
+use Symfony\Component\Console\Helper\TableSeparator;
 
 /**
  * Class     Command
@@ -61,5 +62,25 @@ abstract class Command extends BaseCommand
         // Copyright
         $this->comment('Version '.$this->logViewer->version().' - Created by ARCANEDEV'.chr(169));
         $this->line('');
+    }
+
+    /**
+     * Create a table separator row.
+     */
+    protected function tableSeparator(): TableSeparator
+    {
+        return new TableSeparator;
+    }
+
+    /**
+     * Display a framed title.
+     */
+    protected function frame(string $text): void
+    {
+        $line = '+'.str_repeat('-', strlen($text) + 4).'+';
+
+        $this->info($line);
+        $this->info("|  $text  |");
+        $this->info($line);
     }
 }

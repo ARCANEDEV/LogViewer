@@ -24,7 +24,7 @@ class LogViewer implements LogViewerContract
     /**
      * LogViewer Version
      */
-    const VERSION = '11.0.1';
+    const VERSION = '1.0.0';
 
     /* -----------------------------------------------------------------
      |  Properties

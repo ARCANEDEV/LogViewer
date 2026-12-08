@@ -7,6 +7,7 @@ namespace Arcanedev\LogViewer\Tests\Commands;
 use Arcanedev\LogViewer\Contracts\LogViewer as LogViewerContract;
 use Arcanedev\LogViewer\Tests\TestCase;
 use Illuminate\Support\Facades\File;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     ClearCommandTest
@@ -53,7 +54,7 @@ class ClearCommandTest extends TestCase
     | -----------------------------------------------------------------
     */
 
-    /** @test */
+    #[Test]
     public function it_can_delete_all_log_files(): void
     {
         static::createDummyLog(date('Y-m-d'), storage_path('logs-to-clear'));

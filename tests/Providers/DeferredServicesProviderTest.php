@@ -7,6 +7,7 @@ namespace Arcanedev\LogViewer\Tests\Providers;
 use Arcanedev\LogViewer\Contracts;
 use Arcanedev\LogViewer\Providers\DeferredServicesProvider;
 use Arcanedev\LogViewer\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     DeferredServicesProviderTest
@@ -47,14 +48,12 @@ class DeferredServicesProviderTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-
+    #[Test]
     public function it_can_be_instantiated(): void
     {
         $expectations = [
             \Illuminate\Support\ServiceProvider::class,
             \Illuminate\Contracts\Support\DeferrableProvider::class,
-            \Arcanedev\Support\Providers\ServiceProvider::class,
             DeferredServicesProvider::class,
         ];
 
@@ -63,7 +62,7 @@ class DeferredServicesProviderTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_can_provides(): void
     {
         $expected = [

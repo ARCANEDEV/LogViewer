@@ -6,6 +6,7 @@ namespace Arcanedev\LogViewer\Tests\Utilities;
 
 use Arcanedev\LogViewer\Tests\TestCase;
 use Arcanedev\LogViewer\Utilities\LogMenu;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     LogMenuTest
@@ -46,13 +47,13 @@ class LogMenuTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
+    #[Test]
     public function it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogMenu::class, $this->menu);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_make_menu_with_helper(): void
     {
         $log = $this->getLog('2015-01-01');

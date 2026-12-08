@@ -6,6 +6,7 @@ namespace Arcanedev\LogViewer\Tests\Utilities;
 
 use Arcanedev\LogViewer\Tests\TestCase;
 use Arcanedev\LogViewer\Utilities\LogChecker;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     LogCheckerTest
@@ -46,20 +47,20 @@ class LogCheckerTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
+    #[Test]
     public function it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogChecker::class, $this->checker);
     }
 
-    /** @test */
+    #[Test]
     public function it_must_fails(): void
     {
         static::assertFalse($this->checker->passes());
         static::assertTrue($this->checker->fails());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_messages(): void
     {
         $messages = $this->checker->messages();
@@ -71,7 +72,7 @@ class LogCheckerTest extends TestCase
         static::assertArrayHasKey('laravel.log', $messages['files']);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_requirements(): void
     {
         $requirements = $this->checker->requirements();
@@ -82,7 +83,7 @@ class LogCheckerTest extends TestCase
         static::assertEquals($requirements['header'], 'Application requirements fulfilled.');
     }
 
-    /** @test */
+    #[Test]
     public function it_must_fail_the_requirements_on_handler(): void
     {
         config()->set('logging.default', 'stack');

@@ -6,6 +6,7 @@ namespace Arcanedev\LogViewer\Tests\Entities;
 
 use Arcanedev\LogViewer\Entities\LogEntryCollection;
 use Arcanedev\LogViewer\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class     LogEntryCollectionTest
@@ -46,7 +47,7 @@ class LogEntryCollectionTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
+    #[Test]
     public function it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogEntryCollection::class, $this->entries);
@@ -54,7 +55,7 @@ class LogEntryCollectionTest extends TestCase
         static::assertSame(0, $this->entries->count());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_load_raw_entries(): void
     {
         foreach ($this->getDates() as $date) {
@@ -66,7 +67,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_entries_by_level(): void
     {
         foreach ($this->getDates() as $date) {
@@ -80,7 +81,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_stats(): void
     {
         foreach ($this->getDates() as $date) {
@@ -94,7 +95,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_tree(): void
     {
         foreach ($this->getDates() as $date) {
